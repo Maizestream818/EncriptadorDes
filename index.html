@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cifrado César y Atbash</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Cifrado César y Atbash</h1>
+      <p class="subtitle">
+        Cifra y descifra usando un alfabeto configurable. El sistema muestra el tipo de cifrado y el módulo (n).
+      </p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Configuración</h2>
+
+        <label class="label" for="cipherType">Tipo de cifrado</label>
+        <select id="cipherType" class="input">
+          <option value="caesar">César</option>
+          <option value="atbash">Atbash</option>
+        </select>
+
+        <div id="caesarOptions" class="row">
+          <div class="col">
+            <label class="label" for="shift">Desplazamiento k (solo César)</label>
+            <input id="shift" class="input" type="number" value="3" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col info">
+            <div class="meta">
+              <div><strong>Tipo:</strong> <span id="metaType">César</span></div>
+              <div><strong>Módulo (n):</strong> <span id="metaModulo">0</span></div>
+              <div id="metaKRow"><strong>k normalizado:</strong> <span id="metaK">0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <label class="label" for="alphabet">Conjunto de caracteres (alfabeto)</label>
+        <textarea id="alphabet" class="input mono" rows="5"></textarea>
+        <p class="hint">
+          Reglas: cada carácter debe ser único. El módulo n = longitud del alfabeto.
+        </p>
+
+        <div class="error" id="errorBox" aria-live="polite"></div>
+      </section>
+
+      <section class="card">
+        <h2>Texto</h2>
+
+        <label class="label" for="plainText">Entrada</label>
+        <textarea
+          id="plainText"
+          class="input"
+          rows="6"
+          placeholder="Escribe aquí tu oración..."
+        ></textarea>
+
+        <div class="buttons">
+          <button id="btnEncrypt" class="btn">Cifrar</button>
+          <button id="btnDecrypt" class="btn secondary">Descifrar</button>
+          <button id="btnSwap" class="btn ghost">Intercambiar</button>
+        </div>
+
+        <label class="label" for="resultText">Salida</label>
+        <textarea id="resultText" class="input" rows="6" readonly></textarea>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
